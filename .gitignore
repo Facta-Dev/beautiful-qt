@@ -9,3 +9,7 @@ CLAUDE.local.md
 .claude/logs/
 .codegraph/
 .claude/costs.json
+graphify-out/
+__pycache__/
+*.pyc
+*.pyo
