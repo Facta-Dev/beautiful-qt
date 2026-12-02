@@ -1,10 +1,10 @@
 ---
-name: "ship"
+name: "release-prep"
 description: "Prepares a <app> desktop release: bumps the version in cmake/versioning.cmake, updates the changelog and the packaging metadata, runs the full gate ladder and states what remains for the human to tag and publish."
 division: core
 ---
 
-# `<app>` ship skill
+# `<app>` release-prep skill
 
 > Reusable workflow for cutting a release of the `<app>` desktop app. An
 > agent invokes this skill; the skill supplies the checklist, the version
