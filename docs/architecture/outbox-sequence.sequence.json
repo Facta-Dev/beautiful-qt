@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "beautifulqt — Offline Outbox Sequence (SQLite drain)",
+    "title": "beautiful-qt — Offline Outbox Sequence (SQLite drain)",
     "quality_profile": "showcase",
     "output": "outbox-sequence.sequence.html"
   },

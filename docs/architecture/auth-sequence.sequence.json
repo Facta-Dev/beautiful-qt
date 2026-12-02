@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "beautifulqt — Trust Sequence (sign-in + refresh)",
+    "title": "beautiful-qt — Trust Sequence (sign-in + refresh)",
     "quality_profile": "showcase",
     "views": [
       {

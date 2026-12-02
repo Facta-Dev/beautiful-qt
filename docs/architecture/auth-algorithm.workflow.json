@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "beautifulqt — Trust Algorithm (OS keystore + OIDC/PKCE)",
+    "title": "beautiful-qt — Trust Algorithm (OS keystore + OIDC/PKCE)",
     "quality_profile": "showcase",
     "output": "auth-algorithm.workflow.html"
   },

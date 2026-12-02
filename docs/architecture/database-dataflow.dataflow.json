@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "dataflow",
   "meta": {
-    "title": "beautifulqt — Dataflow: local state, secrets and the API",
+    "title": "beautiful-qt — Dataflow: local state, secrets and the API",
     "quality_profile": "showcase",
     "output": "database-dataflow.dataflow.html"
   },

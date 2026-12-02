@@ -7,8 +7,8 @@
     "name": "Facta-Dev",
     "url": "https://github.com/Facta-Dev"
   },
-  "homepage": "https://github.com/Facta-Dev/beautifulqt",
-  "repository": "https://github.com/Facta-Dev/beautifulqt",
+  "homepage": "https://github.com/Facta-Dev/beautiful-qt",
+  "repository": "https://github.com/Facta-Dev/beautiful-qt",
   "license": "MIT",
   "keywords": [
     "best-practices",
@@ -37,9 +37,9 @@
           "Review Qt code with cited rules",
           "Port Qt 5, QML, PySide or web screens to Qt 6"
         ],
-        "websiteURL": "https://github.com/Facta-Dev/beautifulqt",
-        "supportURL": "https://github.com/Facta-Dev/beautifulqt/issues",
-        "privacyPolicyURL": "https://github.com/Facta-Dev/beautifulqt/blob/main/PRIVACY.md",
+        "websiteURL": "https://github.com/Facta-Dev/beautiful-qt",
+        "supportURL": "https://github.com/Facta-Dev/beautiful-qt/issues",
+        "privacyPolicyURL": "https://github.com/Facta-Dev/beautiful-qt/blob/main/PRIVACY.md",
         "defaultPrompt": [
           "Review this Qt window and list what to fix first",
           "Port this PySide screen to idiomatic C++ Qt 6",

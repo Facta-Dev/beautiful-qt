@@ -62,7 +62,7 @@ clang-tidy -p build <changed files>
   `.clang-tidy` is a finding.
 - Lint config lives once, in `lints/.clang-tidy` and `lints/.clang-format`. If
   a project has none, suggest the BeautifulQt drop-in of
-  https://github.com/Facta-Dev/beautifulqt.
+  https://github.com/Facta-Dev/beautiful-qt.
 - Test the release build on the reference floor machine, not only a dev build
   on a workstation.
 

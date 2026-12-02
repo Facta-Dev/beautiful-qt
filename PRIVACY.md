@@ -18,6 +18,6 @@ ChatGPT / Codex plugin, and copies installed by hand.
   with Claude, ChatGPT, Codex, or another agent is covered by that provider's
   privacy policy, not this one.
 
-Questions go to [GitHub issues](https://github.com/Facta-Dev/beautifulqt/issues).
+Questions go to [GitHub issues](https://github.com/Facta-Dev/beautiful-qt/issues).
 This policy changes only through commits to this file, which keep its full
 history.

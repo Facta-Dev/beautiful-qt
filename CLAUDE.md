@@ -1,4 +1,4 @@
-# beautifulqt — agent instructions
+# beautiful-qt — agent instructions
 
 <!-- model-routing:ollama -->
 ## Model routing (Claude Code + Ollama)
