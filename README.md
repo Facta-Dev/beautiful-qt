@@ -172,25 +172,27 @@ The unbreakable rules:
 
 ## Architecture diagrams
 
+<p align="center">
+  <img src="docs/architecture/c4-containers.svg" alt="C4 container view of the Beautiful Qt system: the operator and the Qt 6 desktop process on the GUI thread, the Backend API as the source of truth, the system browser carrying OIDC + PKCE, the OS keystore, the local SQLite projection and outbox, and the skills and lints gates framing the delivery" width="800">
+</p>
+
 The repository ships eight [Archify](https://github.com/tt-a1i/archify) diagrams under
 [`docs/architecture/`](docs/architecture/README.md), each a standalone HTML page you can
-open in a browser — inline SVG, dark/light themes, live motion — with its source JSON
-next to it.
-
-| Diagram | Type | HTML |
-|---|---|---|
-| Container architecture | architecture | [c4-containers.html](docs/architecture/c4-containers.html) |
-| Layers, slices & dependency walls | architecture | [services-slices.architecture.html](docs/architecture/services-slices.architecture.html) |
-| Trust algorithm (OS keystore + OIDC/PKCE) | workflow | [auth-algorithm.workflow.html](docs/architecture/auth-algorithm.workflow.html) |
-| Offline outbox algorithm | workflow | [outbox-algorithm.workflow.html](docs/architecture/outbox-algorithm.workflow.html) |
-| Trust sequence | sequence | [auth-sequence.sequence.html](docs/architecture/auth-sequence.sequence.html) |
-| Offline outbox sequence | sequence | [outbox-sequence.sequence.html](docs/architecture/outbox-sequence.sequence.html) |
-| Dataflow (local state, secrets, API) | dataflow | [database-dataflow.dataflow.html](docs/architecture/database-dataflow.dataflow.html) |
-| Runtime lifecycle | lifecycle | [runtime-lifecycle.lifecycle.html](docs/architecture/runtime-lifecycle.lifecycle.html) |
-
-The full index — what each diagram shows, and how the `auth`, `outbox` and
-`database-dataflow` roles are adapted for a desktop client — is in
+open in a browser (inline SVG, dark/light themes, live motion), next to its source JSON
+and an exported static SVG. The full index, including how the `auth`, `outbox` and
+`database-dataflow` roles are adapted for a desktop client, is in
 [`docs/architecture/README.md`](docs/architecture/README.md).
+
+| Diagram | SVG | Description |
+|---|---|---|
+| [c4-containers](docs/architecture/c4-containers.html) | [svg](docs/architecture/c4-containers.svg) | architecture: the container view of the operator and the Qt 6 process on the GUI thread and worker pool, the Backend API as the source of truth, the system browser carrying OIDC + PKCE, the OS keystore and the SQLite (WAL) projection and outbox |
+| [services-slices](docs/architecture/services-slices.architecture.html) | [svg](docs/architecture/services-slices.architecture.svg) | architecture: the module topology of presentation, application, domain, adapters, platform and contracts, each layer wall named with the gate that enforces it |
+| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | [svg](docs/architecture/auth-algorithm.workflow.svg) | workflow: the trust algorithm, from sign-in through the PKCE verifier and state, the system browser, the token endpoint and the OS keystore to rotation with reuse detection |
+| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | [svg](docs/architecture/outbox-algorithm.workflow.svg) | workflow: durable offline delivery, the optimistic row and its queued mutation in one SQLite transaction, the drain triggers, the idempotent SDK send and the retry-to-dead-letter path |
+| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | [svg](docs/architecture/auth-sequence.sequence.svg) | sequence: the full sign-in chain across the operator, the ViewModel, the system browser, the token endpoint and the OS keystore, then the refresh with reuse detection |
+| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | [svg](docs/architecture/outbox-sequence.sequence.svg) | sequence: the outbox trace in time, from the optimistic write and worker claim to the settle, plus the failure path that restores the value and ends in a dead letter |
+| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | [svg](docs/architecture/database-dataflow.dataflow.svg) | dataflow: where state goes, from ViewModel commands into use cases, the SQLite projection and outbox, config files and the OS keystore, with the Backend API as the source of truth |
+| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | [svg](docs/architecture/runtime-lifecycle.lifecycle.svg) | lifecycle: process runtime states from start-up through the composition root, the view pair, steady state and the outbox drain to quit, with the single-instance, startup-budget and managed-policy gates |
 
 ## The lints config
 
