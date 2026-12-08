@@ -58,6 +58,21 @@ def cpp_blocks(text: str):
         body.append(line)
 
 
+def _raw_string_end(code: str, i: int):
+    """Index just past the closing quote of a C++ raw string whose '"' is at i."""
+    open_paren = code.find("(", i + 1)
+    if open_paren == -1:
+        return None
+    delim = code[i + 1:open_paren]
+    if len(delim) > 16:
+        return None
+    tail = ")" + delim + '"'
+    close = code.find(tail, open_paren + 1)
+    if close == -1:
+        return None
+    return close + len(tail)
+
+
 def check_balance(code: str):
     """Return (line_offset, message) or None. Comments/literals are skipped."""
     pairs = {"(": ")", "[": "]", "{": "}"}
@@ -91,6 +106,15 @@ def check_balance(code: str):
                 return line, "unterminated block comment"
             line += code[i:end].count("\n")
             i = end + 2
+            continue
+        if ch == '"' and i > 0 and code[i - 1] == "R":
+            end = _raw_string_end(code, i)
+            if end is not None:
+                line += code[i:end].count("\n")
+                i = end
+                continue
+        if ch == "'" and i > 0 and i + 1 < len(code) and code[i - 1].isdigit() and code[i + 1].isdigit():
+            i += 1
             continue
         if ch in "\"'":
             quote = ch

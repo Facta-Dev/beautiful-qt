@@ -48,13 +48,13 @@ Q='(\\")?'
 # rm -rf on filesystem root, home dirs, ~, $HOME, or core system directories.
 # The home roots are covered like /home: ~, $HOME, /root and /Users/<user>,
 # with or without a trailing slash.
-if has "${RM_RF}${Q}"'(/(etc|usr|var|bin|lib|opt|boot|dev|home|root|Users)(/[^[:space:]"]*)?|/+|~(/[^[:space:]"]*)?|\$HOME(/[^[:space:]"]*)?)'"${Q}${T}"; then
+if has "${RM_RF}${Q}"'(/(etc|usr|var|bin|lib|opt|boot|dev|home|root|Users)(/[^[:space:]"]*)?|/+|/\*[^[:space:]"]*|~(/[^[:space:]"]*)?|\$HOME(/[^[:space:]"]*)?)'"${Q}${T}"; then
   echo "guard-bash: BLOCKED — rm -rf targeting a system root, a home directory (/home, /root, /Users), ~, or \$HOME." >&2
   exit 2
 fi
 
 # git push --force / -f to main or master (--force-with-lease is only a warn).
-if has 'git[[:space:]]+push[[:space:]]' && has "(main|master)${T}" \
+if has 'git[[:space:]]+push[[:space:]]' && has "[^A-Za-z0-9_-](main|master)${T}" \
    && has "(\\-\\-force${T}|[[:space:]]-f${T})" \
    && ! has '\-\-force-with-lease'; then
   echo "guard-bash: BLOCKED — force-push to main/master violates the append-only history rule." >&2

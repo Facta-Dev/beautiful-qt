@@ -20,9 +20,18 @@ except Exception: pass' 2>/dev/null)
 [ -n "$c" ] && [ -d "$c" ] || exit 0
 root=$(git -C "$c" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -z "$root" ] && exit 0
+lock="/tmp/knowledge-sync-$(printf '%s' "$root" | python3 -c 'import sys,hashlib; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())').lock"
+# macOS lacks flock/timeout by default; degrade to an uncoalesced, uncapped sync.
+if command -v timeout >/dev/null 2>&1; then
+  body='d="$1"; sleep 2; if [ -d "$d/.codegraph" ]; then timeout 120 codegraph sync -q "$d" >/dev/null 2>&1; fi; if [ -f "$d/graphify-out/graph.json" ]; then timeout 600 graphify update "$d" >/dev/null 2>&1; fi'
+else
+  body='d="$1"; sleep 2; if [ -d "$d/.codegraph" ]; then codegraph sync -q "$d" >/dev/null 2>&1; fi; if [ -f "$d/graphify-out/graph.json" ]; then graphify update "$d" >/dev/null 2>&1; fi'
+fi
 (
-  nohup flock -n "/tmp/knowledge-sync-$(printf '%s' "$root" | md5sum | cut -d' ' -f1).lock" \
-    bash -c 'd="$1"; sleep 2; if [ -d "$d/.codegraph" ]; then timeout 120 codegraph sync -q "$d" >/dev/null 2>&1; fi; if [ -f "$d/graphify-out/graph.json" ]; then timeout 600 graphify update "$d" >/dev/null 2>&1; fi' \
-    bash "$root" >/dev/null 2>&1 &
+  if command -v flock >/dev/null 2>&1; then
+    nohup flock -n "$lock" bash -c "$body" bash "$root" >/dev/null 2>&1 &
+  else
+    nohup bash -c "$body" bash "$root" >/dev/null 2>&1 &
+  fi
 ) 2>/dev/null
 exit 0

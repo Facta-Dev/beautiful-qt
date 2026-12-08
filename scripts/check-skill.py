@@ -244,8 +244,6 @@ class YamlParser:
                 chunks.append("")
                 self.i += 1
                 continue
-            if self._is_empty(line) and line.lstrip().startswith("#") and content_indent is None:
-                break
             ind = self._indent(line)
             if ind <= key_indent:
                 break
@@ -298,6 +296,8 @@ class YamlParser:
             return result
         for part in _split_flow(inner):
             key, rest = self._split_key(part.strip(), line_no)
+            if key in result:
+                raise YamlError(line_no, "duplicate key %s" % key)
             result[key] = self._parse_scalar(rest.strip(), line_no)
         return result
 
@@ -1082,6 +1082,9 @@ class Checker:
             self.add(files_dir, 1, "missing files/ directory")
             return
         for rel_path, line in refs:
+            if any(seg in (".", "..") for seg in rel_path.split("/")):
+                self.add(script, line, "references %s, which escapes files/" % rel_path)
+                continue
             target = files_dir / rel_path
             if not target.is_file():
                 self.add(script, line, "references %s, which is not under files/" % rel_path)
@@ -1103,7 +1106,7 @@ def _normalize_url(raw: str) -> str:
 
 
 def _is_relative(url: str) -> bool:
-    if not url or url.startswith("#") or url.startswith("//"):
+    if not url or url.startswith("#") or url.startswith("//") or url.startswith("/"):
         return False
     if SCHEME_RE.match(url):
         return False

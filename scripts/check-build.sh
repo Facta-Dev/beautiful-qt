@@ -12,7 +12,8 @@ if ! command -v cmake >/dev/null 2>&1; then
   exit 0
 fi
 
-if ! pkg-config --exists Qt6Core 2>/dev/null && ! ls /usr/lib/*/cmake/Qt6 >/dev/null 2>&1; then
+if ! pkg-config --exists Qt6Core Qt6Widgets Qt6Test 2>/dev/null \
+   && ! ls /usr/lib/*/cmake/Qt6Widgets /usr/lib/*/cmake/Qt6Test >/dev/null 2>&1; then
   echo "check-build: SKIP — Qt6 development files not found"
   exit 0
 fi
