@@ -4,6 +4,24 @@ All notable changes to this project are listed here. Versions follow
 [Semantic Versioning](https://semver.org/), and the version lives in
 `.claude-plugin/plugin.json`.
 
+## 2026-12-14
+
+### Changed
+
+- The sibling registry was updated to the twenty-one implementations of the
+  playbook series: [`beautiful-devops-cli`](https://github.com/Facta-Dev/beautiful-devops-cli),
+  [`beautiful-devops-mobile`](https://github.com/Facta-Dev/beautiful-devops-mobile),
+  and [`beautiful-devops-extension`](https://github.com/Facta-Dev/beautiful-devops-extension)
+  joined the Beautiful series, and the README count and the cross-repo
+  relationship rule (`.claude/rules/playbooks.md`) now read twenty-one.
+- Recorded the previous session's housekeeping with it: the hook scripts were
+  synced to the canonical copies, `.gitignore` ignores the cost-sync sidecar
+  files (`1ee925c`, `10da354`), and the gates and hooks carry the fixes from
+  the Open Code Review round (`5719704`).
+- Established the changelog convention: every change to this repository
+  ships a dated entry here in the same change; README.md carries the
+  synthesis and link.
+
 ## [Unreleased]
 
 - Added an Open Code Review (`ocr`) pre-pass to the `review` skill: `ocr delegate preview|rule` selects the reviewable files and seeds the rule set, and a native `ocr review --model <tier>` pass can fold its line-level findings into the verdict.
