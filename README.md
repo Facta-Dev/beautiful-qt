@@ -24,7 +24,7 @@ and any other agent that reads the Agent Skills format.
 
 ### Changelog
 
-Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the sibling registry now counts the twenty-one implementations (the three new devops companions joined), and the previous session's housekeeping — hook sync, the Open Code Review fixes and the cost-sync ignore rule — is recorded alongside it.
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the client agent plane adds `design-critique-reviewer`, a Facta-Dev customization of the ei2 `specialist-design` design methodology that critiques a Qt screen against the pack's tokens, layout, accessibility and rendering-parity contract.
 
 ## The playbooks
 
@@ -71,6 +71,12 @@ This repo carries the `desktop` kit plane from
 [`ai-coding-playbook`](https://github.com/Facta-Dev/ai-coding-playbook):
 `.claude/agents`, `.claude/skills`, `.claude/commands`, and the
 `model-routing:ollama` block in `CLAUDE.md`.
+
+The client agent plane (`.claude/agents/client`, `.claude/agents/core`,
+`.claude/agents/security`, `.claude/agents/testing`) carries the review
+agents for the pack's stack. Some agents in this pack are Facta-Dev
+customizations of ei2 methodology agents (https://facta.dev/products/ei2),
+used under their MIT license.
 
 Verify or repair the wiring from the playbook checkout:
 

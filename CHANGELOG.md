@@ -6,6 +6,19 @@ All notable changes to this project are listed here. Versions follow
 
 ## 2026-12-14
 
+### Added
+
+- `design-critique-reviewer` joins the client agent plane
+  (`.claude/agents/client/`): a Facta-Dev customization of the ei2
+  `specialist-design` methodology (*Specialist Design — Design-Role Family
+  Archetype*, MIT). It keeps the source's reasoning — foundation-first
+  systems design, 1–3 disciplines per critique, the Present / Fabricated /
+  Absent audit with quoted evidence, and the accessibility and
+  honest-evidence guardrails — and re-anchors every citation to this pack's
+  Qt 6 contract, reporting in the `qt-review` shape plus one design-posture
+  line. Provenance also recorded in `.claude/agents/client/CREDITS.md` and
+  the README's Agent kit section.
+
 ### Changed
 
 - The sibling registry was updated to the twenty-one implementations of the
