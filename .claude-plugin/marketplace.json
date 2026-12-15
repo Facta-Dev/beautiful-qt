@@ -9,7 +9,8 @@
     {
       "name": "beautiful-qt",
       "source": "./",
-      "description": "Skills that teach Claude to write, review, and port idiomatic Qt 6 / C++20 desktop apps, with the GUI-thread and layer contract and a proven clang-tidy config."
+      "description": "Skills that teach Claude to write, review, and port idiomatic Qt 6 / C++20 desktop apps, with the GUI-thread and layer contract and a proven clang-tidy config.",
+      "version": "0.1.2"
     }
   ]
 }
